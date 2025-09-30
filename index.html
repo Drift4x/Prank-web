@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Helper Pro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      text-align: center;
+    }
+    header {
+      background: #4CAF50;
+      padding: 20px;
+      color: white;
+      font-size: 24px;
+    }
+    nav {
+      background: #333;
+      padding: 10px;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      margin: 0 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      color: #4CAF50;
+    }
+    #content {
+      padding: 40px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Study Helper Pro</header>
+  <nav>
+    <button onclick="goHome()">Home</button>
+    <button onclick="aboutPrank()">About</button>
+    <button onclick="toolsPrank()">Tools</button>
+    <button onclick="contactPrank()">Contact</button>
+  </nav>
+  <div id="content">
+    Welcome to Study Helper Pro – Your #1 Productivity Partner!
+  </div>
+
+  <script>
+    function goHome() {
+      document.getElementById("content").innerHTML = "Back to home 🏠 (but nothing works anyway 😆)";
+    }
+
+    function aboutPrank() {
+      document.getElementById("content").innerHTML = "About Us: We are serious developers... (not really).";
+      alert("Wait... are you sure you want to know about us? 😂");
+    }
+
+    function toolsPrank() {
+      document.getElementById("content").innerHTML = "Loading Study Tools... Please wait ⏳";
+      setTimeout(() => {
+        document.body.style.transform = "rotate(180deg)";
+        alert("Oops! Study tools flipped your world 🤣");
+      }, 2000);
+    }
+
+    function contactPrank() {
+      let messages = [
+        "☎️ Sorry, all operators are asleep 😴",
+        "📡 Connection lost. Try shouting louder.",
+        "🤖 AI says: 'Not today!'",
+        "🦖 Contact page extinct like dinosaurs."
+      ];
+      let random = messages[Math.floor(Math.random() * messages.length)];
+      alert(random);
+      document.getElementById("content").innerHTML = "Contact us at: never@exists.com";
+    }
+
+    // Extra prank: emoji rain
+    setInterval(() => {
+      let emoji = document.createElement("div");
+      emoji.innerHTML = ["😂","🤯","😜","🦖","🍕"][Math.floor(Math.random()*5)];
+      emoji.style.position = "fixed";
+      emoji.style.left = Math.random()*100 + "vw";
+      emoji.style.top = "-2em";
+      emoji.style.fontSize = "2em";
+      emoji.style.animation = "fall 3s linear";
+      document.body.appendChild(emoji);
+      setTimeout(() => { emoji.remove(); }, 3000);
+    }, 2000);
+
+  </script>
+  <style>
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+  </style>
+</body>
+</html>
